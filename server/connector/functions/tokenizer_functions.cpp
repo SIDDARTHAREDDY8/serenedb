@@ -25,7 +25,6 @@
 
 #include <duckdb/common/vector/flat_vector.hpp>
 #include <duckdb/common/vector/list_vector.hpp>
-#include <duckdb/execution/expression_executor.hpp>
 #include <duckdb/execution/expression_executor_state.hpp>
 #include <duckdb/function/function_binder.hpp>
 #include <duckdb/function/function_set.hpp>
@@ -260,7 +259,7 @@ duckdb::unique_ptr<duckdb::FunctionData> Bind(
         ERR_CODE(ERRCODE_INVALID_PARAMETER_VALUE),
         ERR_MSG(name, "(): option \"", flat[i].name, "\" must be a constant"));
     }
-    auto value = duckdb::ExpressionExecutor::EvaluateScalar(context, arg);
+    auto value = input.GetConstant(i + 1);
     if (value.type().id() == duckdb::LogicalTypeId::UNION && !value.IsNull()) {
       value = duckdb::UnionValue::GetValue(value);
     }
